@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+SQLAlchemy
+boto3
+passlib[bcrypt]
+PyJWT
+python-multipart
+deepgram-sdk
