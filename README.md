@@ -26,7 +26,7 @@ The Meeting Summarizer is an AI-powered tool that transcribes meeting audio reco
                     │  • Calls ASR + LLM APIs      │
                     └────────────┬────────────────┘
                                  │
-                                 ▼
+                                 ▼ 
         ┌────────────────────────┴────────────────────────┐
         │                     Services                    │
         │  🎙️ Speech-to-Text  →   Deepgram API 
