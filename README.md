@@ -1,124 +1,186 @@
-🧠 Meeting Summarizer
-🚀 Objective
+🧠 Meeting Summarizer  |   💡 “Turn every meeting into clear, actionable outcomes — powered by Deepgram and Gemini.”
 
-The Meeting Summarizer is an AI-powered tool that transcribes meeting audio recordings, extracts key insights, and generates structured summaries with action items — helping teams save time and stay organized after discussions.
+
+🚀 Objective
+The Meeting Summarizer is an AI-powered tool that transcribes meeting audio, extracts insights, and generates action-oriented summaries using Deepgram ASR and Google Gemini LLM.
+It streamlines post-meeting documentation — saving time and improving team productivity.
 
 🎯 Features
 
-✅ Automatic Speech Recognition (ASR): Converts meeting audio into accurate text using advanced APIs.
-✅ LLM-Powered Summarization: Generates concise summaries, highlights key decisions, and extracts actionable tasks.
-✅ Action Item Extraction: Clearly identifies “who needs to do what” post-meeting.
-✅ Optional Frontend: Simple web interface to upload audio files and view transcriptions & summaries.
-✅ Backend Data Management: Stores transcripts and results for future reference or analytics.
+✅ Automatic Transcription with Deepgram:
+Uploads audio to AWS S3 → Sends link to Deepgram → Generates highly accurate text transcript.
+
+✅ AI-Powered Summarization with Google Gemini:
+Summarizes meeting content into clear key points, decisions, and action items.
+
+✅ Cloud Storage (AWS S3):
+Ensures reliable and scalable audio file management.
+
+✅ Python Backend (FastAPI/Flask):
+Handles uploads, API calls, and orchestrates ASR + LLM operations.
+
+✅ Optional Frontend (React):
+Provides a simple interface to upload audio and view results.
 
 🧩 System Architecture
-                    ┌─────────────────────────────┐
-                    │        Frontend (UI)        │
-                    │  • Upload meeting audio     │
-                    │  • View summary & actions   │
-                    └────────────┬────────────────┘
-                                 │
-                                 ▼
-                    ┌─────────────────────────────┐
-                    │          Backend API         │
-                    │  • Handles file uploads      │
-                    │  • Manages DB storage        │
-                    │  • Calls ASR + LLM APIs      │
-                    └────────────┬────────────────┘
-                                 │
-                                 ▼ 
-        ┌────────────────────────┴────────────────────────┐
-        │                     Services                    │
-        │  🎙️ Speech-to-Text  →   Deepgram API 
-        │  🧠 LLM Summarizer   →  Google gemini       │
-        └──────────────────────────────────────────────────┘
+
+
+<img width="443" height="797" alt="image" src="https://github.com/user-attachments/assets/a679ad2b-de9e-47f3-8525-4f04aee3b3bc" />
+
+
+
+Workflow Summary
+
+User uploads .mp3 or .wav file via frontend.
+
+File is uploaded to AWS S3 (storage bucket).
+
+The S3 URL is sent to Deepgram API for transcription.
+
+The transcript text is then processed by Google Gemini LLM.
+
+Gemini outputs:
+
+Meeting Summary
+
+Key Points / Highlights
+
+Action Items / End Results
+
+The backend returns structured results to the frontend for display or download.
 
 ⚙️ Tech Stack
 Component	Technology
-Frontend (optional)	React.js / HTML / Tailwind CSS
+Frontend (optional)	React.js / Tailwind CSS
 Backend	Python (FastAPI / Flask)
-Speech-to-Text (ASR)	Google Speech API / Azure Speech / OpenAI Whisper
-Summarization (LLM)	OpenAI GPT / Azure OpenAI
-Database	SQLite / PostgreSQL
-Storage	Local / Cloud (Azure Blob, AWS S3)
-🧠 LLM Prompt Example
+Speech-to-Text (ASR)	Deepgram API
+Summarization (LLM)	Google Gemini
+Storage	AWS S3
+Database (optional)	SQLite / PostgreSQL
+Hosting (optional)	AWS EC2 / Render / Vercel
+🧠 LLM Prompt Example (Gemini)
 
-Used for generating summaries and action points:
+Used for generating structured meeting summaries:
 
-"Summarize this meeting transcript into:
-1. Key decisions made
-2. Discussion highlights
-3. Action items (with assigned persons if mentioned)."
+Summarize this meeting transcript into:
+1. A concise summary (2-3 paragraphs)
+2. Key discussion points and decisions
+3. Action items with responsible persons (if mentioned)
+4. Final outcomes or next steps
 
-
-Example output:
-
+Example Output
 📝 Summary:
-- The product launch date finalized for 10th Nov.
-- Marketing team will prepare a pre-launch campaign.
+- The team finalized the feature set for the next sprint.
+- Budget allocation for marketing was discussed and approved.
+
+📌 Key Points:
+- New login flow to be implemented by backend team.
+- QA testing cycle to start on Monday.
+- Marketing team will handle pre-launch ads.
 
 ✅ Action Items:
-- [John] Create product demo slides by Oct 20.
-- [Sara] Coordinate with influencers for launch.
+- [Aarav] Integrate authentication API by Oct 22.
+- [Priya] Prepare marketing campaign brief by Oct 24.
+- [Team] Share updated project plan in next meeting.
+
+🎯 End Results:
+- Sprint scope and marketing strategy finalized.
 
 🔧 Setup Instructions
-1. Clone the Repository
+1️⃣ Clone the Repository
 git clone https://github.com/<your-username>/meeting-summarizer.git
 cd meeting-summarizer
 
-2. Create Virtual Environment
+2️⃣ Create Virtual Environment
 python -m venv venv
 source venv/bin/activate  # for Linux/Mac
 venv\Scripts\activate     # for Windows
 
-3. Install Dependencies
+3️⃣ Install Dependencies
 pip install -r requirements.txt
 
-4. Set Environment Variables
+4️⃣ Set Environment Variables
 
 Create a .env file in the root directory:
 
-OPENAI_API_KEY=your_openai_key_here
-GOOGLE_API_KEY=your_google_key_here
-AZURE_SPEECH_KEY=your_azure_key_here
 
-5. Run the Application
+DEEPGRAM_API_KEY=your_deepgram_api_key_here
+
+
+GOOGLE_API_KEY=your_google_gemini_api_key_here
+
+
+AWS_ACCESS_KEY_ID=your_aws_access_key_here
+
+
+AWS_SECRET_ACCESS_KEY=your_aws_secret_key_here
+
+
+AWS_S3_BUCKET=your_s3_bucket_name
+
+
+AWS_S3_REGION=your_s3_region
+
+
+
+
+5️⃣ Run the Application
+
+
 python app.py
 
 
-Access at:
+Access the backend locally at:
+
+
 👉 http://127.0.0.1:5000
 
 🧩 Example Workflow
 
-Upload a .wav or .mp3 meeting recording.
+Upload an audio file (.wav / .mp3) via UI or API endpoint.
 
-The backend:
+File gets stored in AWS S3 and a public link is generated.
 
-Sends audio to ASR API for transcription.
+The Deepgram API converts the audio link into text.
 
-Passes transcript to LLM for summarization.
+The text transcript is sent to Google Gemini for summarization.
 
-The LLM:
+The Gemini model outputs:
 
-Extracts key decisions and action items.
+Summary
 
-User receives:
+Key Discussion Points
 
-Full transcript
+Action Items
 
-Short summary
+End Results / Decisions
 
-Clear task list
+The summarized output is returned as JSON or rendered in the UI.
 
-📦 Folder Structure
-meeting-summarizer/
-├── app.py                  # Flask/FastAPI backend
-├── frontend/               # React or HTML UI (optional)
-├── models/                 # LLM & ASR service integrations
-├── utils/                  # Helper functions
-├── static/                 # Uploaded audio files
-├── templates/              # Frontend templates (if Flask)
-├── requirements.txt        # Dependencies
-├── .env                    # API keys and configs
-└── README.md               # Project documentation
+
+
+🧮 Evaluation Criteria
+Parameter	Description
+Transcription Accuracy	Deepgram transcription clarity
+Summary Quality	Gemini LLM summary coherence & structure
+Prompt Effectiveness	Relevance of decisions and action items
+Code Structure	Readable, modular, and maintainable backend
+🧭 Future Enhancements
+
+Speaker diarization (who said what)
+
+Real-time meeting transcription
+
+Slack / Teams integration for action item notifications
+
+Meeting insights dashboard
+
+Multi-language support
+
+👨‍💻 Contributors
+ARYAN TRIVEDI : DEVELOPER / PROJECT LEAD
+
+
+This project is licensed under the MIT License — free for use and modification.
+
+💡 “Turn every meeting into clear, actionable outcomes — powered by Deepgram and Gemini.”
