@@ -11,7 +11,7 @@ It streamlines post-meeting documentation — saving time and improving team pro
 Uploads audio to AWS S3 → Sends link to Deepgram → Generates highly accurate text transcript.
 
 ✅ AI-Powered Summarization with Google Gemini:
-Summarizes meeting content into clear key points, decisions, and action items.
+Summarizes meeting content into clear key points, decisions, and action items.  
 
 ✅ Cloud Storage (AWS S3):
 Ensures reliable and scalable audio file management.
